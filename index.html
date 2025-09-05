@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monastery Tourism Platform</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header>
+    <nav>
+      <h1 class="logo">Monastery Paths</h1>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#db">Monasteries</a></li>
+        <li><a href="#virtual">Virtual Tours</a></li>
+        <li><a href="#map">Map</a></li>
+        <li><a href="#calendar">Events</a></li>
+        <li><a href="#archives">Archives</a></li>
+        <li><a href="#services">Services</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <!-- Background image via CSS -->
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h2>Experience Sacred Heritage</h2>
+      <p>Journey across ancient monasteries and explore cultural wonders.</p>
+      <div class="search-bar">
+        <input id="search" type="text" placeholder="Search monastery by name, location, sect..." />
+        <select id="searchSect">
+          <option value="">All Sects</option>
+          <option value="Buddhist">Buddhist</option>
+          <option value="Christian">Christian</option>
+        </select>
+        <button onclick="searchMonasteries()">Search</button>
+      </div>
+      <div class="quick-links">
+        <a href="#virtual">Virtual Tours</a>
+        <a href="#map">Map</a>
+        <a href="#calendar">Events</a>
+        <a href="#archives">Archives</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Monastery Database Page -->
+  <section id="db">
+    <h2>Monastery Database</h2>
+    <div class="filters">
+      <select id="filterLocation">
+        <option value="">All Locations</option>
+        <option value="India">India</option>
+        <option value="Nepal">Nepal</option>
+      </select>
+      <button onclick="sortMonasteries('year')">Sort by Founded Year</button>
+    </div>
+    <div id="monasteryGrid"></div>
+  </section>
+
+  <!-- Detail Modal (pop-up) -->
+  <div id="detailModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Virtual Tours section -->
+  <section id="virtual">
+    <h2>Virtual Tours</h2>
+    <div id="virtualViewer">
+      <!-- Demo: 360° image viewer placeholder -->
+      <img id="tourImg" src="monastery360.jpg" alt="360° Tour" />
+      <button onclick="toggleFullscreen()">Fullscreen</button>
+    </div>
+  </section>
+
+  <!-- Interactive Map section -->
+  <section id="map">
+    <h2>Map of Monasteries</h2>
+    <div id="monasteryMap"></div>
+    <button onclick="planRoute()">Plan Route</button>
+  </section>
+
+  <!-- Cultural Calendar section -->
+  <section id="calendar">
+    <h2>Cultural Calendar</h2>
+    <div>
+      <ul id="eventList"></ul>
+      <div id="calendarView"></div>
+    </div>
+  </section>
+
+  <!-- Smart Audio Guide section -->
+  <section id="audioGuide">
+    <h2>Smart Audio Guide</h2>
+    <audio id="guideAudio" controls>
+      <source src="guide_en.mp3" type="audio/mp3">
+      Your browser does not support the audio.
+    </audio>
+    <button onclick="switchLanguage('en')">EN</button>
+    <button onclick="switchLanguage('hi')">HI</button>
+  </section>
+
+  <!-- Digital Archives section -->
+  <section id="archives">
+    <h2>Digital Archives</h2>
+    <div id="gallery">
+      <!-- Images will be loaded via JS -->
+    </div>
+  </section>
+
+  <!-- Tourist Services section -->
+  <section id="services">
+    <h2>Tourist Services</h2>
+    <ul>
+      <li>Transport Booking</li>
+      <li>Local Guides</li>
+    </ul>
+  </section>
+
+  <!-- Offline Warning Banner -->
+  <div id="offlineBanner" class="hide">You are offline. Some features may not work.</div>
+
+  <!-- Gamification & Donations -->
+  <section id="gamification">
+    <h2>Earn Badges</h2>
+    <div id="badges"></div>
+    <button onclick="donate()">Donate</button>
+  </section>
+
+  <!-- User Generated Content -->
+  <section id="ugc">
+    <h2>Share Your Experience</h2>
+    <input type="file" id="userPhoto" />
+    <textarea id="userReview" placeholder="Your review"></textarea>
+    <button onclick="submitUGC()">Submit</button>
+    <div id="ugcGallery"></div>
+  </section>
+
+  <!-- AI Story / Heritage Classroom Placeholders -->
+  <section id="ai">
+    <h2>AI Storytelling</h2>
+    <div class="placeholder">Coming soon...</div>
+  </section>
+  <section id="heritage">
+    <h2>Heritage Classroom</h2>
+    <div class="placeholder">Virtual lessons coming soon...</div>
+  </section>
+</body>
+</html>

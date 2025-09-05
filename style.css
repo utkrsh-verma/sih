@@ -1,0 +1,70 @@
+/* style.css */
+/* General styles: clean, cultural, responsive */
+body {
+  font-family: 'Segoe UI', 'Crimson Text', serif;
+  margin: 0; background: #f4efe1; color: #222;
+}
+header nav { display: flex; justify-content: space-between; align-items: center; background: #837059; color: #fff; padding: 10px 30px;}
+.logo { font-size: 2em; font-weight: bold; }
+nav ul { list-style: none; display: flex; gap: 20px; }
+nav ul li a { color: #fff; text-decoration: none; font-weight: 500; }
+nav ul li a:hover { color: #ffd700; }
+
+.hero {
+  background: url('monastery-bg.jpg') center/cover no-repeat;
+  min-height: 360px;
+  position: relative;
+  display: flex; align-items: center;
+}
+.overlay {
+  position: absolute; left:0; top:0; width:100%; height:100%;
+  background: rgba(114, 91, 46, 0.5); z-index:0;
+}
+.hero-content { position: relative; z-index: 1; margin: auto; padding: 70px 0; text-align: center; background:rgba(255,255,255,0.7); border-radius:20px;}
+.hero h2 { font-size: 2.3em; color: #6b4c27;}
+.hero .search-bar { margin: 20px auto; display: flex; gap:10px; justify-content:center; }
+.search-bar input, .search-bar select, .search-bar button {
+  padding: 7px; font-size:1em; border-radius:8px; border:1px solid #bfa76f; background:#fff;
+}
+.quick-links { margin:20px 0; }
+.quick-links a { margin: 0 6px; text-decoration: none; color: #937b3f; border:1.5px solid #bfa76f; padding:6px 15px; border-radius:12px;}
+.quick-links a:hover { background: #f4e0bc; }
+
+section { margin: 40px 30px; }
+h2 { font-family:'Crimson Text', serif; font-size:2em; color:#5b421e; margin-bottom:20px;}
+#monasteryGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; }
+.monastery-card {
+  background:#fffefa; border:2px solid #d9c2a8; padding:16px; border-radius:18px; box-shadow: 1px 2px 8px rgba(120,100,50,0.07);
+  cursor:pointer; transition:transform 0.15s;
+}
+.monastery-card:hover { transform:scale(1.03); border-color:#caaa71;}
+
+.filters select, .filters button { margin: 0 10px; padding:7px; border-radius:8px; }
+.modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(40,32,20,0.7); justify-content:center; align-items:center; z-index:100;}
+.modal-content { background:#fffbe4; padding:36px; border-radius:20px; max-width:420px; position:relative;}
+.close { position:absolute; top:16px; right:19px; font-size:1.2em; cursor:pointer;}
+
+#virtualViewer { text-align:center; background:#fbf6e8; padding:14px; border-radius:20px;}
+#tourImg { width:320px; max-width:90vw; border-radius:16px; }
+#monasteryMap { width:90vw; height:230px; background:#d9c2a8; border-radius:15px; margin:18px auto;}
+
+#calendar { background:#f6ece0; border-radius:15px; padding:18px; }
+#audioGuide { background:#f6ece0; border-radius:15px; }
+#audioGuide button { margin:0 8px; }
+#gallery { display:flex; gap:18px; flex-wrap:wrap; }
+#gallery img { width:180px; border-radius:12px; }
+
+#services ul {list-style:disc; margin-left:2em;}
+#offlineBanner { background:#9c6a44; color:#fff; padding:12px; text-align:center; position:fixed; top:0; left:0; width:100%; display:none; z-index:999;}
+
+#badges { display:flex; gap:10px; }
+.badge { padding:6px 12px; background:#f9e0bb; border-radius:8px; font-weight:bold; }
+.placeholder { background:#e8dcc7; color:#87643b; text-align:center; padding:30px; border-radius:12px; margin:10px 0;}
+#ugc { margin-top: 30px; }
+#ugcGallery img { width:99px; border-radius:8px; margin:8px; }
+@media (max-width: 730px) {
+  nav ul { flex-direction: column; }
+  .hero-content { padding:29px 0; }
+  section { margin:24px 10px; }
+  #monasteryMap, #tourImg { width:96vw; }
+}
